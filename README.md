@@ -1,8 +1,151 @@
 # GridWise: Relational Database Architecture and Enforcement Engine for Microgrid Energy Scheduling
 
-A Comprehensive Technical Manual and Academic Specification for the University Database Systems Course.
 **GitHub Repository**: [https://github.com/SaKin32/Gridwise_db](https://github.com/SaKin32/Gridwise_db)  
-**Target Platform**: XAMPP Local Environment (MariaDB 10.4+ / MySQL 8.0+) with PHP 7.4+ / 8.x and Modern Web Browsers.  
+**Target Platform**: XAMPP Local Environment (MariaDB 10.4+ / MySQL 8.0+) with PHP 7.4+ / 8.x and Modern Web Browsers.
+
+---
+
+## Quick Start: Clone and Run the Project
+
+This section shows how to clone the repository and get GridWise running locally on **Windows**, **Linux**, and **macOS**.
+
+### Prerequisites
+
+| Tool | Required Version | Download |
+|---|---|---|
+| Git | Any recent version | https://git-scm.com/downloads |
+| XAMPP | 8.0+ (includes Apache, MySQL/MariaDB, PHP) | https://www.apachefriends.org |
+
+---
+
+### Step 1: Clone the Repository
+
+Open a terminal (PowerShell / Command Prompt on Windows, Terminal on Linux/macOS) and run:
+
+```bash
+git clone https://github.com/SaKin32/Gridwise_db.git
+cd Gridwise_db
+```
+
+> After cloning, you will have all SQL scripts, the web dashboard, seed data, and tools inside the `Gridwise_db` folder.
+
+---
+
+### Step 2: Start XAMPP Services
+
+**Windows:**
+1. Open **XAMPP Control Panel** (search for it in the Start menu).
+2. Click **Start** next to **Apache** and **MySQL**.
+3. Both rows should turn green. Apache uses port 80, MySQL uses port 3306.
+
+**Linux (Ubuntu / Debian):**
+```bash
+sudo /opt/lampp/lampp start
+```
+
+**macOS:**
+1. Open **XAMPP** from Applications.
+2. Click **Start** next to **Apache** and **MySQL** in the XAMPP Manager window.
+
+Or via terminal on macOS:
+```bash
+sudo /Applications/XAMPP/xamppfiles/xampp start
+```
+
+---
+
+### Step 3: Copy the Web Application
+
+Copy the contents of the `web/` folder into the XAMPP web root so the dashboard is accessible via browser.
+
+**Windows:**
+```powershell
+# Using PowerShell
+xcopy /E /I web C:\xampp\htdocs\gridwise
+```
+Or manually copy the `web/` folder to `C:\xampp\htdocs\gridwise\`.
+
+**Linux:**
+```bash
+sudo cp -r web/ /opt/lampp/htdocs/gridwise
+```
+
+**macOS:**
+```bash
+sudo cp -r web/ /Applications/XAMPP/xamppfiles/htdocs/gridwise
+```
+
+After copying, the file layout should look like this:
+```
+<htdocs>/gridwise/
+    index.html
+    api/
+        db.php
+        index.php
+```
+
+---
+
+### Step 4: Import the Database
+
+**Method A: phpMyAdmin (Recommended for all platforms)**
+
+1. Open your browser and go to: `http://localhost/phpmyadmin/`
+2. Click the **Import** tab at the top.
+3. Click **Choose File** and select:
+   - **Windows:** `C:\path\to\Gridwise_db\sql\install_all.sql`
+   - **Linux/macOS:** `/path/to/Gridwise_db/sql/install_all.sql`
+4. Set format to **SQL** and click **Import / Go**.
+5. The left sidebar should now show `gridwise_db` with 10 tables and 11 views.
+
+> If the file is too large for phpMyAdmin, import the SQL files one by one in order: `01_schema.sql`, `02_views.sql`, `03_routines_triggers.sql`, `04_seed_samples.sql`, `05_seed_synthetic.sql`.
+
+**Method B: Command Line**
+
+**Windows (PowerShell or Command Prompt):**
+```powershell
+cd C:\path\to\Gridwise_db\sql
+C:\xampp\mysql\bin\mysql.exe -u root -p < install_all.sql
+```
+
+**Linux:**
+```bash
+cd /path/to/Gridwise_db/sql
+/opt/lampp/bin/mysql -u root -p < install_all.sql
+```
+
+**macOS:**
+```bash
+cd /path/to/Gridwise_db/sql
+/Applications/XAMPP/xamppfiles/bin/mysql -u root -p < install_all.sql
+```
+
+> Leave the password blank and just press Enter if you have not set a MySQL root password (default XAMPP setup).
+
+---
+
+### Step 5: Open the Dashboard
+
+Open your browser and go to:
+
+```
+http://localhost/gridwise/index.html
+```
+
+A green **API ok** badge in the top right corner confirms that the web interface, PHP API, and MySQL database are all connected and working correctly.
+
+---
+
+### Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| `API error` badge instead of `API ok` | Make sure both Apache and MySQL are running in XAMPP. |
+| phpMyAdmin import fails (file too large) | Import the SQL files one by one as listed in Step 4. |
+| `gridwise_db` not visible in phpMyAdmin | Check that `install_all.sql` was imported without errors. Try importing `01_schema.sql` first individually. |
+| Database connection error in `db.php` | Open `api/db.php` and verify host, port, user, and password match your XAMPP setup. Default: host=`127.0.0.1`, user=`root`, password=`''`. |
+| Linux/macOS: permission denied on htdocs copy | Use `sudo` before the `cp` command. |
+| Port 80 already in use on Windows | In XAMPP Control Panel, click **Config** next to Apache and change the port from 80 to 8080. Then access the dashboard at `http://localhost:8080/gridwise/index.html`. |
 
 ---
 
